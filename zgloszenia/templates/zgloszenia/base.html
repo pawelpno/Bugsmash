@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Bugsmash{% endblock %}</title>
+</head>
+<body>
+<div id="strona">
+
+    <div id="naglowek">
+        <h1>Bugsmash</h1>
+        <p id="podtytul">rejestr usterek w grach komputerowych</p>
+    </div>
+
+    <div id="tresc">
+        {% block content %}{% endblock %}
+    </div>
+
+    <div id="stopka">Bugsmash</div>
+
+</div>
+</body>
+</html>
