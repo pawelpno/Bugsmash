@@ -1,0 +1,63 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}Instrukcja{% endblock %}
+
+{% block content %}
+<h2>Instrukcja</h2>
+
+<h3>Jak zgłosić błąd</h3>
+<ol>
+    <li>Sprawdź na liście zgłoszeń, czy błąd nie został już zgłoszony.</li>
+    <li>Wybierz grę z listy i podaj wersję, w której błąd wystąpił.</li>
+    <li>Opisz, co się stało i jakie kroki prowadzą do powtórzenia błędu.</li>
+    <li>Dobierz priorytet zgodnie z opisem poniżej.</li>
+</ol>
+
+<h3>Priorytety</h3>
+<table>
+    <tr>
+        <th>Priorytet</th>
+        <th>Zastosowanie</th>
+    </tr>
+    <tr>
+        <td>niski</td>
+        <td>drobne usterki graficzne, literówki w tekstach</td>
+    </tr>
+    <tr>
+        <td>średni</td>
+        <td>błędy utrudniające rozgrywkę, ale możliwe do obejścia</td>
+    </tr>
+    <tr>
+        <td>wysoki</td>
+        <td>błędy blokujące postęp w grze</td>
+    </tr>
+    <tr>
+        <td>krytyczny</td>
+        <td>awarie gry i utrata zapisanego stanu</td>
+    </tr>
+</table>
+
+<h3>Statusy zgłoszeń</h3>
+<table>
+    <tr>
+        <th>Status</th>
+        <th>Znaczenie</th>
+    </tr>
+    <tr>
+        <td>nowe</td>
+        <td>zgłoszenie oczekuje na sprawdzenie</td>
+    </tr>
+    <tr>
+        <td>w trakcie</td>
+        <td>błąd został przyjęty do poprawy</td>
+    </tr>
+    <tr>
+        <td>poprawione</td>
+        <td>poprawka została wydana</td>
+    </tr>
+    <tr>
+        <td>odrzucone</td>
+        <td>zgłoszenie nie zostało uznane za błąd</td>
+    </tr>
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}Strona główna{% endblock %}
+
+{% block content %}
+<p>Serwis służy do zgłaszania błędów napotkanych w grach komputerowych oraz do
+śledzenia postępu ich poprawiania. Zgłoszenie może dodać każdy odwiedzający,
+natomiast zmiana statusu wymaga zalogowania.</p>
+
+<h2>Gry w rejestrze</h2>
+{% if gry %}
+<ol>
+    {% for gra in gry %}
+    <li>{{ gra.tytul }}</li>
+    {% endfor %}
+</ol>
+{% else %}
+<p class="pusto">Brak gier w rejestrze.</p>
+{% endif %}
+{% endblock %}
