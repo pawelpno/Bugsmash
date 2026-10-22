@@ -1,9 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% block title %}Bugsmash{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'zgloszenia/style.css' %}" />
 </head>
 <body>
 <div id="strona">
@@ -11,6 +13,11 @@
     <div id="naglowek">
         <h1>Bugsmash</h1>
         <p id="podtytul">rejestr usterek w grach komputerowych</p>
+    </div>
+
+    <div id="menu">
+        <a href="{% url 'index' %}">Start</a>
+        <a href="{% url 'instrukcja' %}">Instrukcja</a>
     </div>
 
     <div id="tresc">

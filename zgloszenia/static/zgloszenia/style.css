@@ -1,0 +1,54 @@
+body {
+    background: #111111;
+    color: #b0a890;
+    font-family: serif;
+    margin: 0;
+}
+
+#strona {
+    width: 800px;
+    margin: 0 auto;
+    padding: 10px 20px 30px 20px;
+}
+
+#naglowek {
+    text-align: center;
+    padding: 20px 0 10px 0;
+    border-bottom: 1px solid #333333;
+}
+
+#naglowek h1 {
+    font-family: "Cinzel", serif;
+    font-weight: normal;
+    color: #c0a059;
+    margin: 0;
+}
+
+#podtytul {
+    color: #776f60;
+    margin: 5px 0 0 0;
+}
+
+#menu {
+    padding: 8px 0;
+    border-bottom: 1px solid #333333;
+    margin-bottom: 20px;
+}
+
+#menu a {
+    margin-right: 12px;
+}
+
+h2 {
+    font-family: "Cinzel", serif;
+    font-weight: normal;
+    color: #c0a059;
+}
+
+a {
+    color: #a89470;
+}
+
+.pusto {
+    color: #776f60;
+}
