@@ -52,3 +52,20 @@ a {
 .pusto {
     color: #776f60;
 }
+
+table {
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+th, td {
+    border: 1px solid #333333;
+    padding: 4px 8px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    font-weight: normal;
+    color: #8a7e66;
+}

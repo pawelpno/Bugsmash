@@ -1,0 +1,25 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}Gry{% endblock %}
+
+{% block content %}
+<h2>Gry</h2>
+{% if object_list %}
+<table>
+    <tr>
+        <th>Tytuł</th>
+        <th>Producent</th>
+        <th>Data wydania</th>
+    </tr>
+    {% for gra in object_list %}
+    <tr>
+        <td><a href="{% url 'gra' gra.pk %}">{{ gra.tytul }}</a></td>
+        <td>{{ gra.producent }}</td>
+        <td>{{ gra.data_wydania }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="pusto">Brak gier w rejestrze.</p>
+{% endif %}
+{% endblock %}
