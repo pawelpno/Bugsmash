@@ -11,7 +11,7 @@ natomiast zmiana statusu wymaga zalogowania.</p>
 {% if gry %}
 <ol>
     {% for gra in gry %}
-    <li>{{ gra.tytul }}</li>
+    <li><a href="{% url 'gra' gra.pk %}">{{ gra.tytul }}</a></li>
     {% endfor %}
 </ol>
 {% else %}

@@ -45,6 +45,12 @@ h2 {
     color: #c0a059;
 }
 
+h3 {
+    font-family: "Cinzel", serif;
+    font-weight: normal;
+    color: #a08c5e;
+}
+
 a {
     color: #a89470;
 }
@@ -68,4 +74,9 @@ th, td {
 th {
     font-weight: normal;
     color: #8a7e66;
+}
+
+dt {
+    color: #8a7e66;
+    margin-top: 8px;
 }

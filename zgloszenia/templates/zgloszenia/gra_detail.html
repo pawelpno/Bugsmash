@@ -1,0 +1,28 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}{{ object.tytul }}{% endblock %}
+
+{% block content %}
+<h2>{{ object.tytul }}</h2>
+<dl>
+    <dt>Producent</dt>
+    <dd>{{ object.producent }}</dd>
+    <dt>Data wydania</dt>
+    <dd>{{ object.data_wydania }}</dd>
+</dl>
+
+<h3>Zgłoszone błędy</h3>
+{% if object.zgloszenie_set.all %}
+<ol>
+    {% for zgloszenie in object.zgloszenie_set.all %}
+    <li>
+        {{ zgloszenie.tytul }}
+    </li>
+    {% endfor %}
+</ol>
+{% else %}
+<p class="pusto">Brak zgłoszeń dla tej gry.</p>
+{% endif %}
+
+<p><a href="{% url 'gry' %}">Powrót do listy gier</a></p>
+{% endblock %}
