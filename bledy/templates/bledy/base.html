@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Bugsmash{% endblock %}</title>
+</head>
+<body>
+
+<div id="strona">
+
+    <div id="naglowek">
+        <h1>Bugsmash</h1>
+        <p class="podtytul">System zgłaszania i obsługi błędów w grach komputerowych</p>
+    </div>
+
+    <div id="kolumny">
+
+        <div id="sidebar">
+            {% block sidebar %}
+            <p class="menu-naglowek">Nawigacja</p>
+            <ul>
+                <li><a href="{% url 'index' %}">Strona główna</a></li>
+                <li><a href="{% url 'gry' %}">Gry</a></li>
+                <li><a href="{% url 'zgloszenia' %}">Zgłoszenia</a></li>
+                <li><a href="{% url 'pomoc' %}">Pomoc</a></li>
+            </ul>
+
+            <p class="menu-naglowek">Konto</p>
+            <ul>
+                <li><a href="/admin/">Panel administratora</a></li>
+            </ul>
+            {% endblock %}
+        </div>
+
+        <div id="content">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
+
+    <div id="stopka">
+        Bugsmash - zgłoszenia i obsługa błędów
+    </div>
+
+</div>
+
+</body>
+</html>

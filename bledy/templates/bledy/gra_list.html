@@ -1,0 +1,18 @@
+{% extends "bledy/base.html" %}
+
+{% block title %}Gry{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h2>Gry objęte wsparciem</h2>
+
+    <ol class="lista">
+        {% for gra in object_list %}
+        <li>
+            {{ gra.tytul }}
+            &ndash; {{ gra.producent }} ({{ gra.get_platforma_display }})
+        </li>
+        {% endfor %}
+    </ol>
+</div>
+{% endblock %}
