@@ -1,0 +1,26 @@
+{% extends "bledy/base.html" %}
+
+{% block title %}{{ object.tytul }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h2>{{ object.tytul }}</h2>
+
+    <table class="dane">
+        <tr>
+            <th>Producent</th>
+            <td>{{ object.producent }}</td>
+        </tr>
+        <tr>
+            <th>Platforma</th>
+            <td>{{ object.get_platforma_display }}</td>
+        </tr>
+        <tr>
+            <th>Data wydania</th>
+            <td>{{ object.data_wydania }}</td>
+        </tr>
+    </table>
+
+    <a class="przycisk" href="{% url 'gry' %}">Powrót do listy gier</a>
+</div>
+{% endblock %}

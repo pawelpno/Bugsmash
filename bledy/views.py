@@ -10,8 +10,16 @@ from bledy.models import Gra, Zgloszenie
 
 
 def index(request):
-    """Strona główna systemu."""
-    return render(request, "bledy/index.html")
+    """Strona główna systemu - krótkie podsumowanie bazy zgłoszeń."""
+    gry = Gra.objects.all()
+    zgloszenia = Zgloszenie.objects.all()
+    # filter() i exclude() można łączyć potokowo
+    krytyczne = Zgloszenie.objects.filter(priorytet="K").exclude(status="R")
+    return render(
+        request,
+        "bledy/index.html",
+        {"gry": gry, "zgloszenia": zgloszenia, "krytyczne": krytyczne},
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -27,6 +35,12 @@ class PomocView(TemplateView):
 
 class GraListView(ListView):
     """Lista gier - szablon bledy/gra_list.html (nazwa modelu + _list.html)."""
+
+    model = Gra
+
+
+class GraDetailView(DetailView):
+    """Szczegóły gry - szablon bledy/gra_detail.html."""
 
     model = Gra
 

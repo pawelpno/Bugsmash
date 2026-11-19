@@ -9,7 +9,7 @@
     <ol class="lista">
         {% for gra in object_list %}
         <li>
-            {{ gra.tytul }}
+            <a href="{% url 'gra' gra.id %}">{{ gra.tytul }}</a>
             &ndash; {{ gra.producent }} ({{ gra.get_platforma_display }})
         </li>
         {% endfor %}

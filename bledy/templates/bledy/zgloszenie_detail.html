@@ -1,0 +1,38 @@
+{% extends "bledy/base.html" %}
+
+{% block title %}{{ object.tytul }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h2>{{ object.tytul }}</h2>
+
+    <table class="dane">
+        <tr>
+            <th>Gra</th>
+            <td><a href="{% url 'gra' object.gra.id %}">{{ object.gra.tytul }}</a></td>
+        </tr>
+        <tr>
+            <th>Zgłaszający</th>
+            <td>{{ object.zglaszajacy }}</td>
+        </tr>
+        <tr>
+            <th>Priorytet</th>
+            <td><span class="etykieta priorytet-{{ object.priorytet }}">{{ object.get_priorytet_display }}</span></td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td><span class="etykieta status-{{ object.status }}">{{ object.get_status_display }}</span></td>
+        </tr>
+        <tr>
+            <th>Data zgłoszenia</th>
+            <td>{{ object.data_zgloszenia }}</td>
+        </tr>
+        <tr>
+            <th>Opis błędu</th>
+            <td>{{ object.opis|linebreaks }}</td>
+        </tr>
+    </table>
+
+    <a class="przycisk" href="{% url 'zgloszenia' %}">Powrót do listy</a>
+</div>
+{% endblock %}
