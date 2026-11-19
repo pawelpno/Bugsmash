@@ -16,7 +16,8 @@
 <ol>
     {% for zgloszenie in object.zgloszenie_set.all %}
     <li>
-        {{ zgloszenie.tytul }}
+        <a href="{% url 'zgloszenie' zgloszenie.pk %}">{{ zgloszenie.tytul }}</a>
+        <span class="opis">{{ zgloszenie.get_status_display }}</span>
     </li>
     {% endfor %}
 </ol>

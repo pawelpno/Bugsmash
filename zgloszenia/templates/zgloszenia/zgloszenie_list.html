@@ -1,0 +1,19 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}Zgłoszenia{% endblock %}
+
+{% block content %}
+<h2>Zgłoszenia</h2>
+{% if object_list %}
+<ol>
+    {% for zgloszenie in object_list %}
+    <li>
+        <a href="{% url 'zgloszenie' zgloszenie.pk %}">{{ zgloszenie.tytul }}</a>
+        <span class="opis">{{ zgloszenie.gra.tytul }}, priorytet {{ zgloszenie.get_priorytet_display }}, {{ zgloszenie.get_status_display }}</span>
+    </li>
+    {% endfor %}
+</ol>
+{% else %}
+<p class="pusto">Nie zgłoszono jeszcze żadnego błędu.</p>
+{% endif %}
+{% endblock %}
