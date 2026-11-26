@@ -1,0 +1,21 @@
+{% extends "bledy/base.html" %}
+
+{% block title %}Zgłoszenia: {{ gra.tytul }}{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h2>Zgłoszenia: {{ gra.tytul }}</h2>
+
+    <ol class="lista">
+        {% for zgloszenie in zgloszenia %}
+        <li>
+            <a href="{% url 'zgloszenie' zgloszenie.id %}">{{ zgloszenie.tytul }}</a>
+            &nbsp;<span class="etykieta priorytet-{{ zgloszenie.priorytet }}">{{ zgloszenie.get_priorytet_display }}</span>
+            &nbsp;<span class="etykieta status-{{ zgloszenie.status }}">{{ zgloszenie.get_status_display }}</span>
+        </li>
+        {% endfor %}
+    </ol>
+
+    <a class="przycisk" href="{% url 'gra' gra.id %}">Powrót do gry</a>
+</div>
+{% endblock %}

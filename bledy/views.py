@@ -1,7 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.views.generic import TemplateView, ListView, DetailView
 
-from bledy.models import Gra, Zgloszenie
+from bledy.models import Gra, Zgloszenie, Komentarz
 
 
 # ---------------------------------------------------------------------------
@@ -19,6 +19,28 @@ def index(request):
         request,
         "bledy/index.html",
         {"gry": gry, "zgloszenia": zgloszenia, "krytyczne": krytyczne},
+    )
+
+
+def zgloszenia_gry(request, pk):
+    """Lista zgłoszeń dotyczących wybranej gry."""
+    gra = get_object_or_404(Gra, pk=pk)
+    zgloszenia = Zgloszenie.objects.filter(gra=gra)
+    return render(
+        request,
+        "bledy/zgloszenia_gry.html",
+        {"gra": gra, "zgloszenia": zgloszenia},
+    )
+
+
+def komentarze(request, pk):
+    """Osobna podstrona z komentarzami do wybranego zgłoszenia."""
+    zgloszenie = get_object_or_404(Zgloszenie, pk=pk)
+    lista_komentarzy = Komentarz.objects.filter(zgloszenie=zgloszenie)
+    return render(
+        request,
+        "bledy/komentarze.html",
+        {"zgloszenie": zgloszenie, "komentarze": lista_komentarzy},
     )
 
 

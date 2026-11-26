@@ -13,7 +13,10 @@ urlpatterns = [
     # gry
     path("gry/", views.GraListView.as_view(), name="gry"),
     path("gry/<int:pk>/", views.GraDetailView.as_view(), name="gra"),
+    path("gry/<int:pk>/zgloszenia/", views.zgloszenia_gry, name="zgloszenia_gry"),
     # zgłoszenia błędów
     path("zgloszenia/", views.ZgloszenieListView.as_view(), name="zgloszenia"),
     path("zgloszenia/<int:pk>/", views.ZgloszenieDetailView.as_view(), name="zgloszenie"),
+    # komentarze - osobna podstrona dla każdego zgłoszenia
+    path("zgloszenia/<int:pk>/komentarze/", views.komentarze, name="komentarze"),
 ]
