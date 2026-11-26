@@ -22,5 +22,9 @@
 <h3>Opis błędu</h3>
 {{ object.opis|linebreaks }}
 
+<p>
+    <a href="{% url 'komentarze' object.pk %}">Komentarze</a>
+</p>
+
 <p><a href="{% url 'zgloszenia' %}">Powrót do listy zgłoszeń</a></p>
 {% endblock %}

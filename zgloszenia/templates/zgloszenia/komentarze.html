@@ -1,0 +1,29 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}Komentarze{% endblock %}
+
+{% block content %}
+<h2>Komentarze</h2>
+<p class="opis">{{ zgloszenie.tytul }}</p>
+
+{% if komentarze %}
+<table>
+    <tr>
+        <th>Nick</th>
+        <th>Data</th>
+        <th>Treść</th>
+    </tr>
+    {% for komentarz in komentarze %}
+    <tr>
+        <td>{{ komentarz.nick }}</td>
+        <td>{{ komentarz.data }}</td>
+        <td>{{ komentarz.tekst }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p class="pusto">Brak komentarzy do tego zgłoszenia.</p>
+{% endif %}
+
+<p><a href="{% url 'zgloszenie' zgloszenie.pk %}">Powrót do zgłoszenia</a></p>
+{% endblock %}
