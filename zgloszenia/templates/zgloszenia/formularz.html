@@ -1,0 +1,16 @@
+{% extends "zgloszenia/base.html" %}
+
+{% block title %}{{ naglowek }}{% endblock %}
+
+{% block content %}
+<h2>{{ naglowek }}</h2>
+{% if opis_formularza %}
+<p class="opis">{{ opis_formularza }}</p>
+{% endif %}
+
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Zapisz" />
+</form>
+{% endblock %}
