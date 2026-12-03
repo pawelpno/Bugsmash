@@ -1,0 +1,17 @@
+{% extends "bledy/base.html" %}
+
+{% block title %}Dodaj grę{% endblock %}
+
+{% block content %}
+<div class="panel">
+    <h2>Nowa gra</h2>
+
+    <form action="{% url 'nowa_gra' %}" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Zapisz grę" />
+    </form>
+
+    <a class="przycisk" href="{% url 'gry' %}">Powrót do listy gier</a>
+</div>
+{% endblock %}

@@ -1,7 +1,9 @@
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import TemplateView, ListView, DetailView
+from django.utils import timezone
 
 from bledy.models import Gra, Zgloszenie, Komentarz
+from bledy.forms import GraForm, ZgloszenieForm
 
 
 # ---------------------------------------------------------------------------
@@ -77,3 +79,44 @@ class ZgloszenieDetailView(DetailView):
     """Szczegóły zgłoszenia - szablon bledy/zgloszenie_detail.html."""
 
     model = Zgloszenie
+
+
+# ---------------------------------------------------------------------------
+# Formularze
+# ---------------------------------------------------------------------------
+
+
+def nowa_gra(request):
+    """Dodawanie gry z wykorzystaniem formularza zbudowanego z modelu."""
+    if request.method == "POST":
+        form = GraForm(request.POST)
+        if form.is_valid():
+            gra = form.save()
+            # przekazanie obiektu - adres pobierany z get_absolute_url()
+            return redirect(gra)
+    else:
+        form = GraForm()
+    return render(request, "bledy/gra_form.html", {"form": form})
+
+
+def nowe_zgloszenie(request):
+    """Zgłoszenie nowego błędu w grze."""
+    if request.method == "POST":
+        # tworzenie instancji formularza i wypełnienie jej danymi z żądania
+        form = ZgloszenieForm(request.POST)
+        if form.is_valid():
+            # po poprawnej walidacji dane są dostępne w słowniku cleaned_data
+            zgloszenie = Zgloszenie(
+                gra=form.cleaned_data["gra"],
+                tytul=form.cleaned_data["tytul"],
+                opis=form.cleaned_data["opis"],
+                zglaszajacy=form.cleaned_data["zglaszajacy"],
+                priorytet=form.cleaned_data["priorytet"],
+                data_zgloszenia=timezone.now(),
+            )
+            zgloszenie.save()
+            return redirect(zgloszenie)
+    else:
+        # jeżeli nie nastąpiło żądanie POST, tworzona jest pusta forma
+        form = ZgloszenieForm()
+    return render(request, "bledy/zgloszenie_form.html", {"form": form})
