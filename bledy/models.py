@@ -45,6 +45,7 @@ class Zgloszenie(models.Model):
     tytul = models.CharField(max_length=200)
     opis = models.TextField()
     zglaszajacy = models.CharField(max_length=30, verbose_name="zgłaszający")
+    wersja_gry = models.CharField(max_length=20, blank=True)
     priorytet = models.CharField(max_length=1, choices=PRIORYTET, default="S")
     status = models.CharField(max_length=1, choices=STATUS, default="N")
     data_zgloszenia = models.DateTimeField(default=timezone.now)
