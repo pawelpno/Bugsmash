@@ -25,5 +25,8 @@
 <p class="pusto">Brak komentarzy do tego zgłoszenia.</p>
 {% endif %}
 
-<p><a href="{% url 'zgloszenie' zgloszenie.pk %}">Powrót do zgłoszenia</a></p>
+<p>
+    <a href="{% url 'dodaj_komentarz' zgloszenie.pk %}">Dodaj komentarz</a>
+    | <a href="{% url 'zgloszenie' zgloszenie.pk %}">Powrót do zgłoszenia</a>
+</p>
 {% endblock %}

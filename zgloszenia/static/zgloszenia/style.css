@@ -107,3 +107,13 @@ input, textarea, select {
 textarea {
     height: 100px;
 }
+
+input[type="submit"] {
+    color: #c0a059;
+    width: auto;
+    margin-top: 10px;
+}
+
+ul.errorlist {
+    color: #a04a3c;
+}
